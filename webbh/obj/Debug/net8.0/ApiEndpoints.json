@@ -1,0 +1,42 @@
+[
+  {
+    "ContainingType": "webbh.Controllers.AccountController",
+    "Method": "GoogleResponse",
+    "RelativePath": "Account/google-response",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "webbh.Controllers.AccountController",
+    "Method": "Logout",
+    "RelativePath": "Account/logout",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "webbh.Controllers.AccountController",
+    "Method": "Me",
+    "RelativePath": "Account/me",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "webbh.Controllers.AccountController",
+    "Method": "ToggleTim",
+    "RelativePath": "Account/toggle-tim",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

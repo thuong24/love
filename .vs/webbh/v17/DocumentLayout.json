@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Desktop\\webbh\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|d:\\desktop\\webbh\\webbh\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|solutionrelative:webbh\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|d:\\desktop\\webbh\\webbh\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|solutionrelative:webbh\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|d:\\desktop\\webbh\\webbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|solutionrelative:webbh\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|d:\\desktop\\webbh\\webbh\\pages\\admin\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{528C88BF-F33C-44BF-9F18-D17A4E049258}|webbh\\webbh.csproj|solutionrelative:webbh\\pages\\admin\\index.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "site.css",
+              "DocumentMoniker": "D:\\Desktop\\webbh\\webbh\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "webbh\\wwwroot\\css\\site.css",
+              "ToolTip": "D:\\Desktop\\webbh\\webbh\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "webbh\\wwwroot\\css\\site.css",
+              "ViewState": "AgIAAKIAAAAAAAAAAAAAAK8AAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2025-10-05T04:11:07.374Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml.cs",
+              "DocumentMoniker": "D:\\Desktop\\webbh\\webbh\\Pages\\Admin\\Index.cshtml.cs",
+              "RelativeDocumentMoniker": "webbh\\Pages\\Admin\\Index.cshtml.cs",
+              "ToolTip": "D:\\Desktop\\webbh\\webbh\\Pages\\Admin\\Index.cshtml.cs",
+              "RelativeToolTip": "webbh\\Pages\\Admin\\Index.cshtml.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAA3wCkAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-05T03:20:54.501Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\Desktop\\webbh\\webbh\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "webbh\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\Desktop\\webbh\\webbh\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "webbh\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAKAAAAAAAAAAAAAuwMEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-04T12:53:45.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\Desktop\\webbh\\webbh\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "webbh\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\Desktop\\webbh\\webbh\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "webbh\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADwAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-04T11:39:45.399Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

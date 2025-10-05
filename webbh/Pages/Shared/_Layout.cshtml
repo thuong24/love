@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Milky Way</title>
+    <link rel="icon" type="image/png" href="~/img/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;700&amp;family=Noto+Sans+JP:wght@300;400;500;700&amp;family=Noto+Sans+KR:wght@300;400;500;700&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Noto+Sans+TC:wght@300;400;500;700&amp;family=Noto+Sans+Arabic:wght@300;400;500;700&amp;family=Noto+Sans+Devanagari:wght@300;400;500;700&amp;family=Noto+Sans+Hebrew:wght@300;400;500;700&amp;family=Noto+Sans+Thai:wght@300;400;500;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script src="https://accounts.google.com/gsi/client"></script>
+
+</head>
+<body>
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div id="g_id_onload"
+             data-client_id="840725838989-mr6njp8ig8j8ops9vm41latdec43mt9f.apps.googleusercontent.com"
+             data-login_uri="/account/google-response">
+        </div>
+        <div id="google-login-button" class="g_id_signin"
+         data-type="standard"
+         data-shape="rectangular"
+         data-theme="outline"
+         data-text="signin_with"
+         data-size="large"
+         data-logo_alignment="left">
+    </div>
+    }
+    else
+    {
+        <h2 id="romantic-title">chào <span>@User.Identity.Name</span></h2>      
+    }
+    <button id="toggle-fullscreen"
+            class="text-white btn-fullscreen-toggle"
+            style="position: absolute; top: 15px; left: 15px; z-index: 999">
+        <i id="fullscreen-icon" class="text-white fa-solid fa-expand"></i>
+    </button>
+    @if (User.Identity.IsAuthenticated)
+    {
+        <button id="toggle-tim"
+                class="text-white btn-fullscreen-toggle"
+                style="position: absolute; bottom: 35px; right: 20px; z-index: 999">
+            <i id="tim-icon" class="fa-solid @(Model?.IsTim == true ? "fa-heart text-danger" : "fa-heart text-white")"></i>
+        </button>
+        <div id="tim-info" style="position: absolute; bottom: 10px; right: 15px; color: white; z-index: 999; font-size: 12px; opacity: 0.8; text-shadow: 0 0 5px #000;">
+        </div>
+    }
+    <div id="typewriter-text"
+         style="
+        position: absolute;
+        bottom: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        color: white;
+        font-size: 14px;
+        text-align: center;
+        z-index: 999;
+        opacity: 0;
+        text-shadow: 0 0 10px #000;
+        letter-spacing: 0.5px;
+        white-space: pre-wrap;
+     ">
+    </div>
+
+    @RenderBody()
+    <div class="music-control">
+        <button class="music-btn" id="musicBtn" aria-label="Toggle music">
+            <svg id="playIcon" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <svg id="pauseIcon" viewBox="0 0 24 24" style="display: none">
+                <path d="M6 19h4V5H6zm8-14v14h4V5z"></path>
+            </svg>
+        </button>
+        <div class="volume-control" id="volumeControl">
+            <input type="range"
+                   id="volumeSlider"
+                   min="0"
+                   max="1"
+                   step="0.01"
+                   value="0.5"
+                   aria-label="Volume control" />
+        </div>
+    </div>
+    <audio id="backgroundMusic" loop="" preload="auto">
+        <source src="/img/thatgirl.mp3"
+                type="audio/mpeg" />
+    </audio>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const fullscreenManager = {
+            toggleBtn: document.getElementById("toggle-fullscreen"),
+            iconElement: document.getElementById("fullscreen-icon"),
+            isFullscreen: function () {
+              return !!(
+                document.fullscreenElement ||
+                document.webkitFullscreenElement ||
+                document.mozFullScreenElement ||
+                document.msFullscreenElement
+              );
+            },
+            updateIcon: function () {
+              if (!this.iconElement) return;
+              if (this.isFullscreen()) {
+                this.iconElement.classList.remove("fa-expand");
+                this.iconElement.classList.add("fa-compress");
+              } else {
+                this.iconElement.classList.remove("fa-compress");
+                this.iconElement.classList.add("fa-expand");
+              }
+            },
+            toggle: function () {
+              if (!this.isFullscreen()) {
+                const element = document.documentElement;
+                if (element.requestFullscreen) {
+                  element.requestFullscreen();
+                } else if (element.mozRequestFullScreen) {
+                  element.mozRequestFullScreen();
+                } else if (element.webkitRequestFullscreen) {
+                  element.webkitRequestFullscreen();
+                } else if (element.msRequestFullscreen) {
+                  element.msRequestFullscreen();
+                }
+              } else {
+                if (document.exitFullscreen) {
+                  document.exitFullscreen();
+                } else if (document.mozCancelFullScreen) {
+                  document.mozCancelFullScreen();
+                } else if (document.webkitExitFullscreen) {
+                  document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                  document.msExitFullscreen();
+                }
+              }
+            },
+            init: function () {
+              if (this.toggleBtn) {
+                this.toggleBtn.addEventListener("click", () => this.toggle());
+                document.addEventListener("fullscreenchange", () =>
+                  this.updateIcon()
+                );
+                document.addEventListener("webkitfullscreenchange", () =>
+                  this.updateIcon()
+                );
+                document.addEventListener("mozfullscreenchange", () =>
+                  this.updateIcon()
+                );
+                document.addEventListener("MSFullscreenChange", () =>
+                  this.updateIcon()
+                );
+              }
+            },
+          };
+          fullscreenManager.init();
+        });
+        function setupMusicControls() {
+          const music = document.getElementById("backgroundMusic");
+          const musicBtn = document.getElementById("musicBtn");
+          const playIcon = document.getElementById("playIcon");
+          const pauseIcon = document.getElementById("pauseIcon");
+          const volumeSlider = document.getElementById("volumeSlider");
+          const volumeControl = document.getElementById("volumeControl");
+
+          if (!music || !musicBtn || !volumeSlider || !volumeControl) {
+            console.error("Music or control elements not found");
+            return;
+          }
+
+          music.volume = volumeSlider.value;
+
+          music.load();
+          music.currentTime = 0;
+          music
+            .play()
+            .then(() => {
+              console.log("Autoplay successful at:", music.currentTime);
+              playIcon.style.display = "none";
+              pauseIcon.style.display = "block";
+            })
+            .catch((error) => {
+              console.warn("Autoplay blocked:", error.message);
+            });
+
+          function toggleMusic() {
+            if (music.paused) {
+              music
+                .play()
+                .then(() => {
+                  console.log("Music playing at:", music.currentTime);
+                  playIcon.style.display = "none";
+                  pauseIcon.style.display = "block";
+                })
+                .catch((error) => {
+                  console.error("Error playing audio:", error.message);
+                });
+            } else {
+              music.pause();
+              console.log("Music paused at:", music.currentTime);
+              playIcon.style.display = "block";
+              pauseIcon.style.display = "none";
+            }
+          }
+
+          musicBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            toggleMusic();
+            if (!volumeControl.classList.contains("visible")) {
+              volumeControl.classList.add("visible");
+              clearTimeout(hideVolumeTimeout);
+              hideVolumeTimeout = setTimeout(
+                () => volumeControl.classList.remove("visible"),
+                2000
+              );
+            } else {
+              volumeControl.classList.remove("visible");
+            }
+          });
+
+          let hideVolumeTimeout = null;
+          volumeSlider.addEventListener("input", (e) => {
+            music.volume = e.target.value;
+            console.log("Volume set to:", music.volume);
+            clearTimeout(hideVolumeTimeout);
+            volumeControl.classList.add("visible");
+          });
+
+          volumeSlider.addEventListener("change", () => {
+            hideVolumeTimeout = setTimeout(
+              () => volumeControl.classList.remove("visible"),
+              2000
+            );
+          });
+
+          volumeControl.addEventListener("mouseenter", () =>
+            clearTimeout(hideVolumeTimeout)
+          );
+          volumeControl.addEventListener("mouseleave", () => {
+            hideVolumeTimeout = setTimeout(
+              () => volumeControl.classList.remove("visible"),
+              2000
+            );
+          });
+
+          volumeSlider.addEventListener("touchstart", (e) => {
+            e.stopPropagation();
+            clearTimeout(hideVolumeTimeout);
+          });
+          volumeSlider.addEventListener("touchend", () => {
+            hideVolumeTimeout = setTimeout(
+              () => volumeControl.classList.remove("visible"),
+              2000
+            );
+          });
+
+          document.addEventListener("click", (e) => {
+            if (
+              !volumeControl.contains(e.target) &&
+              !musicBtn.contains(e.target)
+            ) {
+              volumeControl.classList.remove("visible");
+              clearTimeout(hideVolumeTimeout);
+            }
+          });
+
+          music.addEventListener("loadeddata", () =>
+            console.log("Audio data loaded")
+          );
+          music.addEventListener("error", (e) =>
+            console.error("Audio error:", e.message)
+          );
+          music.addEventListener("play", () => console.log("Music play event"));
+          music.addEventListener("pause", () => console.log("Music pause event"));
+        }
+
+        // Initialize music controls
+        setupMusicControls();
+    </script>
+    <canvas class="webgl"></canvas>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const el = document.getElementById("typewriter-text");
+
+            // Danh sách các câu
+            const messages = [
+                "Trái tim không cần lý do để rung động...",
+                "Dải Ngân Hà cũng không đẹp bằng ánh mắt em.",
+                "Một vũ trụ có hàng tỷ vì sao, nhưng anh chỉ cần một ánh nhìn từ em.",
+                "Nếu tình yêu là hành tinh, anh chọn quay quanh em mãi mãi.",
+                "Ở nơi xa nhất của không gian... anh vẫn tìm thấy em."
+            ];
+
+            let msgIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            const typingSpeed = 60;
+            const pauseAfterTyping = 1800;
+            const fadeDuration = 600;
+
+            function type() {
+                const message = messages[msgIndex];
+                el.style.opacity = 1;
+
+                if (!isDeleting) {
+                    el.textContent = message.substring(0, charIndex + 1);
+                    charIndex++;
+
+                    if (charIndex < message.length) {
+                        setTimeout(type, typingSpeed);
+                    } else {
+                        setTimeout(() => {
+                            isDeleting = true;
+                            fadeOut();
+                        }, pauseAfterTyping);
+                    }
+                }
+            }
+
+            function fadeOut() {
+                el.style.transition = `opacity ${fadeDuration}ms ease`;
+                el.style.opacity = 0;
+
+                setTimeout(() => {
+                    isDeleting = false;
+                    charIndex = 0;
+                    msgIndex = (msgIndex + 1) % messages.length;
+                    el.style.transition = "none";
+                    setTimeout(type, 500);
+                }, fadeDuration);
+            }
+
+            type();
+        });
+    </script>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,139 @@
+﻿@page
+@model webbh.Pages.Admin.IndexModel
+@{
+    Layout = "~/Pages/Admin/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Bảng điều khiển";
+}
+
+<div class="container mt-4">
+
+    <!-- Thống kê -->
+    <div class="row text-center mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Tổng người dùng</h5>
+                    <h3>@Model.TotalUsers</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-success shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-success">Đang hoạt động (7 ngày gần nhất)</h5>
+                    <h3>@Model.TotalActive</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="card border-warning shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">Số Admin</h5>
+                    <h3>@Model.TotalAdmins</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách người dùng -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">👥 Danh sách người dùng</h5>
+        </div>
+        <div class="card-body table-responsive">
+            <table class="table table-striped align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Ảnh</th>
+                        <th>Tên</th>
+                        <th>Email</th>
+                        <th>Vai trò</th>
+                        <th>Ngày tạo</th>
+                        <th>Lần đăng nhập cuối</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Users.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-muted">Không có người dùng nào.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        int index = (Model.CurrentPage - 1) * 10 + 1;
+                        foreach (var user in Model.Users)
+                        {
+                            <tr>
+                                <td>@index</td>
+                                <td>
+                                    <img src="@user.Picture" class="rounded-circle shadow-sm" width="45" height="45" />
+                                </td>
+                                <td>@user.Name</td>
+                                <td>@user.Email</td>
+                                <td>
+                                    <span class="badge @(user.Role == "Admin" ? "bg-warning text-dark" : "bg-secondary")">
+                                        @user.Role
+                                    </span>
+                                </td>
+                                <td>@user.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@(user.LastLoginAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "—")</td>
+                            </tr>
+                            index++;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Phân trang -->
+    <nav aria-label="Pagination" class="mt-3">
+        <ul class="pagination justify-content-center">
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-page="./Index" asp-route-page="@(Model.CurrentPage - 1)">« Trước</a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                    <a class="page-link" asp-page="./Index" asp-route-page="@i">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-page="./Index" asp-route-page="@(Model.CurrentPage + 1)">Sau »</a>
+            </li>
+        </ul>
+    </nav>
+</div>
+<div id="imageModal">
+    <span class="close">&times;</span>
+    <img id="modalImg" src="" alt="User Picture">
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("imageModal");
+            const modalImg = document.getElementById("modalImg");
+            const closeBtn = document.querySelector("#imageModal .close");
+
+            document.querySelectorAll(".table img").forEach(img => {
+                img.addEventListener("click", () => {
+                    modal.style.display = "block";
+                    modalImg.src = img.src;
+                });
+            });
+
+            closeBtn.addEventListener("click", () => {
+                modal.style.display = "none";
+            });
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) modal.style.display = "none";
+            });
+        });
+    </script>
+}
